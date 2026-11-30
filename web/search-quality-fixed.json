@@ -1,0 +1,325 @@
+{
+  "baseCommit": "12c287a8b51c230523f092ee79b2c4afb5b897b7",
+  "fixed": [
+    {
+      "id": "Q01",
+      "type": "gov",
+      "region": "서울특별시 구로구",
+      "q": "산후조리원 비용",
+      "question": "구로구 주민의 산후조리원 이용 비용을 지원하는 사업이 있나요?",
+      "status": "indexed",
+      "usual": "동의어",
+      "sources": [
+        {
+          "url": "https://www.guro.go.kr/health/contents.do?key=4450",
+          "type": "사업 안내",
+          "finding": "가맹 산후조리원 이용이 가능한 구로형 산후조리비용 바우처를 안내한다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": [
+          {
+            "title": "구로형 산후조리비용 지원",
+            "region": "서울특별시 구로구",
+            "basis": "alternate_name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q02",
+      "type": "municipal",
+      "region": "경기도 성남시",
+      "q": "산후조리비",
+      "question": "성남에서 경기도 산후조리비를 신청할 수 있나요? 최근 접수 안내를 찾고 싶습니다.",
+      "status": "indexed",
+      "usual": "정상 검색",
+      "sources": [
+        {
+          "url": "https://www.seongnam.go.kr/bbs010101/405225",
+          "type": "공지",
+          "finding": "경기도 사업의 종료 예정과 9월 30일 후속 접수 연장을 함께 안내한다. 연장 종료일은 기재하지 않았다.",
+          "date": "2026-09-10"
+        }
+      ],
+      "expected": {
+        "before": [
+          {
+            "title": "「경기도 산후조리 지원사업」 종료 안내(※접수연장 안내)",
+            "region": "경기도 성남시",
+            "url": "https://www.seongnam.go.kr/bbs010101/405225"
+          }
+        ],
+        "after": [
+          {
+            "title": "「경기도 산후조리 지원사업」 종료 안내(※접수연장 안내)",
+            "region": "경기도 성남시",
+            "url": "https://www.seongnam.go.kr/bbs010101/405225"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q03",
+      "type": "gov",
+      "region": "부산광역시 동래구",
+      "q": "면접준비금",
+      "question": "동래구 청년이 채용 면접을 치르면 준비금을 받을 수 있나요?",
+      "status": "not_in_source",
+      "usual": "정부24 미수록",
+      "sources": [
+        {
+          "url": "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000",
+          "type": "신청 안내",
+          "finding": "2026년 동래구가 청년 면접준비금을 1회 5만 원씩 최대 2회 지급한다. 공식 안내가 있으며 이 정부24 목록에는 사업 카드가 없다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "id": "Q04",
+      "type": "gov",
+      "region": "경상남도 양산시",
+      "q": "면접비",
+      "question": "양산시 청년 면접비 지원 사업이 있나요?",
+      "status": "not_in_source",
+      "usual": "정부24 미수록",
+      "sources": [
+        {
+          "url": "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927",
+          "type": "제도 변경 보도자료",
+          "finding": "양산시가 2026년 면접비를 1회 5만 원씩 연 2회 카드 포인트로 지급한다. 정부24 정장 대여와 다른 사업이다.",
+          "date": "2026-06-30"
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "id": "Q05",
+      "type": "gov",
+      "region": "서울특별시 관악구",
+      "q": "부동산 중개수수료",
+      "question": "관악구 청년이 이사할 때 중개수수료를 지원받을 수 있나요?",
+      "status": "indexed",
+      "usual": "광역 사업",
+      "sources": [
+        {
+          "url": "https://youth.seoul.go.kr/youthConts.do?key=2310100044&orderBy=regYmd+desc&pageIndex=1&recordCountPerPage=10&sc_bbsCtgrySn=2310200013&sc_bbsStngSn=2212200001&sc_faqCtgryCd=003&sc_pbancSeCd=015&sc_plcyQnaSn=0&sc_pstSn=2608120005&sc_qnaCtgryCd=002&sc_rvwSn=0&tabKind=201",
+          "type": "2026년 서울시 모집 공고",
+          "finding": "시 공고는 소정 요건을 충족한 서울 청년에게 중개보수와 이사비를 합해 실비 최대 40만 원을 지원한다. 서울시 사업에 관악구가 포함된다."
+        },
+        {
+          "url": "https://www.gwanak.go.kr/site/gwanak/06/10616100000002025041110.jsp",
+          "type": "관악구 감면 안내",
+          "finding": "관악구의 자체 중개보수 감면은 시 이사비 사업과 별개다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": [
+          {
+            "title": "청년 부동산 중개보수 및 이사비 지원",
+            "region": "서울특별시",
+            "basis": "parent_program",
+            "appliesTo": "서울특별시 관악구"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q06",
+      "type": "budget",
+      "region": "대전광역시",
+      "q": "청년 중개보수",
+      "question": "대전광역시 2026년 본예산에 청년 중개보수 관련 세부사업이 있나요?",
+      "status": "unverified_budget",
+      "usual": "본예산 세부 편성 미확인",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=1931021",
+          "type": "조례",
+          "finding": "중개보수 지원 근거 규정이 있다. 2026년 개별 편성 행을 증명하지 않는다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "id": "Q07",
+      "type": "gov",
+      "region": "중구",
+      "q": "어르신 면허증 반납",
+      "question": "중구에서 어르신이 운전면허증을 반납하면 혜택이 있나요? 시행 지역도 구분해 주세요.",
+      "status": "not_in_source",
+      "usual": "정부24 미수록 · 동명 지역",
+      "sources": [
+        {
+          "url": "https://news.seoul.go.kr/traffic/archives/516087",
+          "type": "서울시 2026 사업 안내",
+          "finding": "서울시 어르신 운전면허 자진반납 지원 사업의 안내다."
+        },
+        {
+          "url": "https://www.bsjunggu.go.kr/board/view.junggu?boardId=BBS_0000001&dataSid=251609&menuCd=DOM_000000103001001000&paging=ok&startPage=8",
+          "type": "부산 중구 공지 목록",
+          "finding": "부산 중구 자체 안내를 게시했다. 서울시와 소관과 혜택을 구분한다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      },
+      "ambiguous": true
+    },
+    {
+      "id": "Q08",
+      "type": "budget",
+      "region": "부산광역시 북구",
+      "q": "운전면허 자진반납",
+      "question": "부산 북구 2026년 본예산에서 운전면허 자진반납 지원을 찾을 수 있나요?",
+      "status": "indexed",
+      "usual": "정상 검색",
+      "sources": [
+        {
+          "url": "https://www.bsbukgu.go.kr/upload_data/2026_yesan/02/04/23.pdf",
+          "type": "보관 공식 예산서",
+          "finding": "2026년 교통행정과 고령자 운전면허증 자진 반납 지원사업 편성액 41,450천 원.",
+          "page": 6,
+          "sha256": "4c004ea9573c602f857bb1c3ad5881db4f92f9bf33e2f958d4374e5bfb8108ef",
+          "archive": "busan-buk-2026.pdf"
+        }
+      ],
+      "expected": {
+        "before": [
+          {
+            "title": "고령자 운전면허증 자진 반납 지원사업",
+            "region": "부산광역시 북구",
+            "amount": 41450,
+            "page": 6,
+            "url": "https://www.bsbukgu.go.kr/upload_data/2026_yesan/02/04/23.pdf"
+          }
+        ],
+        "after": [
+          {
+            "title": "고령자 운전면허증 자진 반납 지원사업",
+            "region": "부산광역시 북구",
+            "amount": 41450,
+            "page": 6,
+            "url": "https://www.bsbukgu.go.kr/upload_data/2026_yesan/02/04/23.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q09",
+      "type": "budget",
+      "region": "대구광역시 중구",
+      "q": "종량제 봉투",
+      "question": "대구 중구 2026년 본예산에 취약계층 종량제 봉투 지원이 편성됐나요?",
+      "status": "unverified_budget",
+      "usual": "본예산 세부 편성 미확인",
+      "sources": [
+        {
+          "url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=1884007",
+          "type": "조례",
+          "finding": "수수료 감면 대상자에게 봉투를 지급할 수 있다. 세출 편성액은 별도 증거가 필요하다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "id": "Q10",
+      "type": "budget",
+      "region": "경기도 의정부시",
+      "q": "음식물처리기",
+      "question": "의정부시 2026년 본예산에 가정용 음식물처리기 구입 지원이 있나요?",
+      "status": "unverified_budget",
+      "usual": "본예산 세부 편성 미확인",
+      "sources": [
+        {
+          "url": "https://www.ui4u.go.kr/portal/bbs/view.do?mId=0107010100&bIdx=345541&ptIdx=64",
+          "type": "2026년 본예산 공식 게시물",
+          "finding": "두 권 보관본에서 가정용 음식물 감량기 구입 보조의 편성 행을 확인하지 못했다. 폐기물 자원화시설 위탁비와 구분한다."
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=1789241",
+          "type": "조례",
+          "finding": "가정용 소형 감량기의 지원 근거를 정한다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "id": "Q11",
+      "type": "gov",
+      "region": "서울특별시 동대문구",
+      "q": "반려동물 진료비",
+      "question": "동대문구에서 취약계층의 반려동물 진료비를 지원하나요?",
+      "status": "indexed",
+      "usual": "동의어",
+      "sources": [
+        {
+          "url": "https://news.seoul.go.kr/env/archives/567583",
+          "type": "서울시 2026 사업 안내",
+          "finding": "취약계층 반려동물 진료 지원을 안내하며 동대문구의 지정 병원 5곳을 명시한다."
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": [
+          {
+            "title": "취약계층 반려동물 의료비 지원",
+            "region": "서울특별시 동대문구",
+            "basis": "alternate_name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q12",
+      "type": "budget",
+      "region": "충청북도 음성군",
+      "q": "신혼부부 대출이자",
+      "question": "음성군 2026년 본예산에서 신혼부부의 전세자금 대출이자 지원을 찾을 수 있나요?",
+      "status": "indexed",
+      "usual": "예산 산출내역",
+      "sources": [
+        {
+          "url": "https://www.eumseong.go.kr/DATA/download/cts2063_1/cts2063_1_011.pdf",
+          "type": "보관 공식 예산서",
+          "finding": "주택자금 대출이자 지원사업의 산출내역에 신혼부부 및 다자녀가정 주택자금 대출이자 지원 200,000천 원을 명시한다.",
+          "page": 6,
+          "sha256": "9b3cefd114167f572b0896e5749740fc4811900d794bf021fb1ba078163ede8b",
+          "archive": "eumseong-2026.pdf"
+        }
+      ],
+      "expected": {
+        "before": [],
+        "after": [
+          {
+            "title": "주택자금 대출이자 지원사업",
+            "region": "충청북도 음성군",
+            "basis": "budget_detail",
+            "amount": 200000,
+            "page": 6,
+            "url": "https://www.eumseong.go.kr/DATA/download/cts2063_1/cts2063_1_011.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}

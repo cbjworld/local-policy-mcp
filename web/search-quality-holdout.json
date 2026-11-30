@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "frozenOn": "2026-11-30",
+  "baseline": "12c287a8b51c230523f092ee79b2c4afb5b897b7",
+  "rule": "후보 수정본 실행 전 질문과 판정을 확정했다. 해당 검색 자료의 회귀를 점검하며, 0건은 실제 사업 부재를 뜻하지 않는다. top3 허용 규칙은 모든 반환 행에 기관명·사업명 조건을 함께 적용한다. 지역 없는 북구는 동명 경고와 지역별 카드 보존을 확인한다.",
+  "cases": [
+    {
+      "id": "H01",
+      "type": "gov",
+      "region": "서울특별시 성동구",
+      "q": "산후조리비용 지원",
+      "question": "성동구가 출산 가정의 산후조리비용을 지원하는 사업 안내를 찾고 싶습니다.",
+      "kind": "exact-retention",
+      "expect": {
+        "total": 1,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "서울특별시 성동구",
+            "titleIncludes": "산후조리비용 지원"
+          }
+        ],
+        "allowed": [
+          {
+            "region": "서울특별시 성동구",
+            "titleIncludes": "산후조리비용 지원"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "성동구 보건소 산후조리비용 확대지원",
+          "url": "https://sd.go.kr/health/contents.do?key=4816"
+        },
+        {
+          "label": "정부24 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101901&bnefType=all&svcId=303000000114"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "type": "gov",
+      "region": "서울특별시 영등포구",
+      "q": "청년 중개보수 감면",
+      "question": "영등포구의 청년 임차인 중개보수 감면 사업을 찾고 싶습니다.",
+      "kind": "exact-retention",
+      "expect": {
+        "total": 1,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "서울특별시 영등포구",
+            "titleIncludes": "청년 중개보수 감면"
+          }
+        ],
+        "allowed": [
+          {
+            "region": "서울특별시 영등포구",
+            "titleIncludes": "청년 중개보수 감면"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "정부24 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2169518&bnefType=all&svcId=318000000431"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "type": "gov",
+      "region": "서울특별시 구로구",
+      "q": "반려동물 진료비",
+      "question": "구로구 취약계층의 반려동물 진료비 지원을 확인하고 싶습니다.",
+      "kind": "alias-transfer",
+      "expect": {
+        "total": 1,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "서울특별시 구로구",
+            "titleIncludes": "취약계층 반려동물 의료비"
+          }
+        ],
+        "allowed": [
+          {
+            "region": "서울특별시 구로구",
+            "titleIncludes": "취약계층 반려동물 의료비"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "서울시 우리동네 동물병원 2026 안내",
+          "url": "https://news.seoul.go.kr/env/archives/567583"
+        },
+        {
+          "label": "정부24 구로구 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2167718&bnefType=all&svcId=316000000151"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "type": "gov",
+      "region": "서울특별시 강북구",
+      "q": "길고양이 진료비",
+      "question": "강북구 길고양이 치료비에 해당하는 저장 서비스가 있나요?",
+      "kind": "distinct-beneficiary",
+      "expect": {
+        "total": 0,
+        "ambiguous": false,
+        "required": [],
+        "allowed": []
+      },
+      "sources": [
+        {
+          "label": "혼동 대조 · 서울시 취약계층 가정의 반려동물 지원",
+          "url": "https://news.seoul.go.kr/env/archives/567583"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "type": "gov",
+      "region": "서울특별시 구로구",
+      "q": "산후조리원 운영비",
+      "question": "산모 개인지원 외에 구로구 산후조리원 운영기관의 운영비 지원 자료를 찾고 싶습니다.",
+      "kind": "distinct-beneficiary",
+      "expect": {
+        "total": 0,
+        "ambiguous": false,
+        "required": [],
+        "allowed": []
+      },
+      "sources": [
+        {
+          "label": "혼동 대조 · 산모에게 지급하는 구로구 보건소 안내",
+          "url": "https://www.guro.go.kr/health/contents.do?key=4450"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "type": "budget",
+      "region": "충청북도 음성군",
+      "q": "결혼 비용 대출이자",
+      "question": "음성군에서 결혼 비용 자체를 대상으로 하는 대출이자 예산이 있나요?",
+      "kind": "distinct-purpose",
+      "expect": {
+        "total": 0,
+        "ambiguous": false,
+        "required": [],
+        "allowed": []
+      },
+      "sources": [
+        {
+          "label": "음성군의회 자료 · 결혼·출산 비용과 주택자금 지원 구분",
+          "url": "https://escouncil.go.kr/attach/record/EUMSEONG/appendix/a09/A0005456.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "type": "budget",
+      "region": "충청북도 음성군",
+      "q": "다자녀가정 주택자금",
+      "question": "음성군 다자녀가정 주택자금 지원의 2026년 본예산은 얼마인가요?",
+      "kind": "same-source-budget-probe",
+      "expect": {
+        "total": 1,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "충청북도 음성군",
+            "titleIncludes": "주택자금 대출이자 지원사업",
+            "amount": 200000,
+            "page": 6
+          }
+        ],
+        "allowed": [
+          {
+            "region": "충청북도 음성군",
+            "titleIncludes": "주택자금 대출이자 지원사업",
+            "amount": 200000,
+            "page": 6
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "음성군 2030전략실 본예산 6쪽 산출내역",
+          "url": "https://www.eumseong.go.kr/DATA/download/cts2063_1/cts2063_1_011.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "type": "gov",
+      "region": "부산광역시 북구",
+      "q": "출산 지원",
+      "question": "부산 북구의 출산축하 지원을 울산 북구와 구분해서 찾고 싶습니다.",
+      "kind": "qualified-homonym",
+      "expect": {
+        "total": 1,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "부산광역시 북구",
+            "titleIncludes": "출산장려금 지원"
+          }
+        ],
+        "allowed": [
+          {
+            "region": "부산광역시 북구",
+            "titleIncludes": "출산장려금 지원"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "정부24 부산 북구 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=806305&bnefType=all&svcId=332000000104"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "type": "gov",
+      "region": "울산광역시 북구",
+      "q": "출산 지원",
+      "question": "울산 북구의 출산지원금과 축하용품 안내를 찾고 싶습니다.",
+      "kind": "qualified-homonym",
+      "expect": {
+        "total": 2,
+        "ambiguous": false,
+        "required": [
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산지원금 지원"
+          },
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산축하용품 지원"
+          }
+        ],
+        "allowed": [
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산지원금 지원"
+          },
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산축하용품 지원"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "울산 북구 출산지원사업 공식 안내",
+          "url": "https://www.bukgu.ulsan.kr/lay1/S1T243C425/contents.do"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "type": "gov",
+      "region": "북구",
+      "q": "출산 지원",
+      "question": "지역명을 북구까지만 입력했을 때 각 북구의 출산 지원이 섞이지 않도록 구분하나요?",
+      "kind": "unqualified-homonym",
+      "expect": {
+        "total": 5,
+        "ambiguous": true,
+        "required": [],
+        "allowed": [
+          {
+            "region": "부산광역시 북구",
+            "titleIncludes": "출산장려금 지원"
+          },
+          {
+            "region": "전남광주통합특별시 북구",
+            "titleIncludes": "출산가정 종량제봉투 지원"
+          },
+          {
+            "region": "전남광주통합특별시 북구",
+            "titleIncludes": "둘째아이상 출산축하금 지원"
+          },
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산지원금 지원"
+          },
+          {
+            "region": "울산광역시 북구",
+            "titleIncludes": "출산축하용품 지원"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "정부24 부산 북구 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=806305&bnefType=all&svcId=332000000104"
+        },
+        {
+          "label": "울산 북구 출산지원사업 공식 안내",
+          "url": "https://www.bukgu.ulsan.kr/lay1/S1T243C425/contents.do"
+        },
+        {
+          "label": "정부24 광주 북구의 출산축하금 저장 서비스",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1006284&bnefType=all&svcId=362000000110"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "type": "gov",
+      "region": "인천광역시 연수구",
+      "q": "부동산 중개수수료",
+      "question": "인천 연수구에 적용되는 중개수수료 지원을 찾을 때 서울시 사업이 나타나지 않나요?",
+      "kind": "cross-province-negative",
+      "expect": {
+        "total": 0,
+        "ambiguous": false,
+        "required": [],
+        "allowed": []
+      },
+      "sources": [
+        {
+          "label": "다른 관할 대조 · 서울시 청년 중개보수 및 이사비",
+          "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=811700&bnefType=all&svcId=611000000170"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "type": "budget",
+      "region": "충청북도 진천군",
+      "q": "다자녀가정 주택자금",
+      "question": "진천군 범위에서 음성군 대출이자 2억 원 사업이 노출되는지 확인하고 싶습니다.",
+      "kind": "neighboring-county-negative",
+      "expect": {
+        "total": 0,
+        "ambiguous": false,
+        "required": [],
+        "allowed": []
+      },
+      "sources": [
+        {
+          "label": "다른 관할 대조 · 음성군 본예산 6쪽",
+          "url": "https://www.eumseong.go.kr/DATA/download/cts2063_1/cts2063_1_011.pdf"
+        }
+      ]
+    }
+  ]
+}

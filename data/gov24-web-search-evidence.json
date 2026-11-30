@@ -1,0 +1,35 @@
+[
+  {
+    "serviceId": "316000000136",
+    "institution": "서울특별시 구로구",
+    "title": "구로형 산후조리비용 지원",
+    "titlePhrase": "산후조리비용",
+    "alternatePhrase": "산후조리원 비용",
+    "sourceUrl": "https://www.guro.go.kr/health/contents.do?key=4450"
+  },
+  {
+    "serviceId": "316000000151",
+    "institution": "서울특별시 구로구",
+    "title": "취약계층 반려동물 의료비 지원",
+    "titlePhrase": "반려동물 의료비",
+    "alternatePhrase": "반려동물 진료비",
+    "sourceUrl": "https://news.seoul.go.kr/env/archives/567583"
+  },
+  {
+    "serviceId": "305000000130",
+    "institution": "서울특별시 동대문구",
+    "title": "취약계층 반려동물 의료비 지원",
+    "titlePhrase": "반려동물 의료비",
+    "alternatePhrase": "반려동물 진료비",
+    "sourceUrl": "https://news.seoul.go.kr/env/archives/567583"
+  },
+  {
+    "serviceId": "611000000170",
+    "institution": "서울특별시",
+    "title": "청년 부동산 중개보수 및 이사비 지원",
+    "titlePhrase": "부동산 중개보수",
+    "alternatePhrase": "부동산 중개수수료",
+    "provinceTopics": ["중개보수", "이사비"],
+    "sourceUrl": "https://www.seoul.go.kr/news/news_notice.do?nttNo=463813"
+  }
+]

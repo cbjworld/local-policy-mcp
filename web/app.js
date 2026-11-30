@@ -5,6 +5,8 @@ const regionForm = document.querySelector('#region-form');
 const query = document.querySelector('#query');
 const region = document.querySelector('#region');
 const list = document.querySelector('#list');
+const officialNotices = document.querySelector('#official-notices');
+const officialList = document.querySelector('#official-list');
 const status = document.querySelector('#status');
 const coverage = document.querySelector('#coverage');
 const actions = document.querySelector('#actions');
@@ -70,6 +72,8 @@ function start(save = true) {
     if (location.search !== suffix) history.pushState(null, '', '/' + suffix);
   }
   list.replaceChildren();
+  officialList.replaceChildren();
+  officialNotices.hidden = true;
   list.removeAttribute('aria-busy');
   more.hidden = true;
   actions.replaceChildren();
@@ -95,24 +99,36 @@ function coverageText(type, value) {
   return dateRange(value.startDate) + ' ~ ' + dateRange(value.endDate) + ' · 지자체 원문정보 문서';
 }
 
-function renderItem(item, type) {
+function renderItem(item, type, heading = 'h3') {
   const card = element('li');
   const rawDate = String(item.date || '').slice(0, 8);
-  const meta = [item.region, item.department, dateRange(rawDate), item.disclosure].filter(Boolean);
+  const meta = [item.region, item.department, dateRange(rawDate), item.disclosure,
+    item.year && item.year + '년', item.sourceKind].filter(Boolean);
   const title = item.title || '제목 없음';
   if (meta.length) card.append(element('p', meta.join(' · '), 'meta'));
-  card.append(element('h3', title));
+  card.append(element(heading, title));
+  if (item.matchBasis?.type === 'parent_program') {
+    card.append(element('p', '광역 사업 · ' + item.matchBasis.appliesTo + ' 포함', 'meta'));
+  }
   if (type === 'budget' && Number.isFinite(item.amount) && item.unit) {
     const unit = item.unit === '원' ? '원' : ' ' + item.unit;
     const page = item.page ? ' · 원문 ' + item.page + '쪽' : '';
     card.append(element('p', '편성액 ' + numbers.format(item.amount) + unit + page, 'meta'));
   }
-  if (item.url) {
-    const link = element('a', sourceNames[type] + ' ↗', 'source');
-    link.href = item.url;
+  if (item.detailEvidence?.text) {
+    card.append(element('p', '산출내역 · ' + item.detailEvidence.text, 'meta'));
+  }
+  const sources = [[item.url, sourceNames[type]]];
+  if (item.matchBasis?.sourceUrl && item.matchBasis.sourceUrl !== item.url) {
+    sources.push([item.matchBasis.sourceUrl, '기관 공식 안내']);
+  }
+  for (const [url, label] of sources) {
+    if (!url) continue;
+    const link = element('a', label + ' ↗', 'source');
+    link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', [sourceNames[type], item.region, title, '새 창'].filter(Boolean).join(' · '));
+    link.setAttribute('aria-label', [label, item.region, title, '새 창'].filter(Boolean).join(' · '));
     card.append(link);
   }
   return card;
@@ -154,16 +170,23 @@ async function load(offset) {
       throw error;
     }
     list.append(...data.items.map(item => renderItem(item, search.type)));
+    if (!offset) {
+      const notices = data.officialNotices || [];
+      officialList.replaceChildren(...notices.map(item => renderItem(item, 'municipal', 'h4')));
+      officialNotices.hidden = !notices.length;
+    }
     search.shown += data.items.length;
     search.next = data.nextOffset;
     search.snapshot = data.snapshot;
     more.hidden = search.next == null;
     coverage.textContent = coverageText(search.type, data.coverage);
+    const supplement = officialList.children.length;
     const count = data.total ? '“' + search.q + '” ' + numbers.format(data.total) + '건 · ' + numbers.format(search.shown) + '건 표시' :
-      '“' + search.q + '”의 검색 결과가 없습니다. 사업 이름을 짧게 입력하거나 자료 종류를 바꿔 주세요.';
+      supplement ? '수록 목록 0건' : '수록 자료에 “' + search.q + '”와 일치하는 항목이 없습니다.';
+    const officialCount = supplement ? '지자체 공식 안내 ' + numbers.format(supplement) + '건' : '';
     const place = data.inferredRegion ? data.inferredRegion + '에서 검색' : '';
     const ambiguity = data.ambiguous ? '같은 이름의 지역이 있습니다. 시·도 이름을 함께 입력해 주세요.' : '';
-    status.textContent = [count, place, ambiguity, data.notice].filter(Boolean).join(' · ');
+    status.textContent = [count, officialCount, place, ambiguity, data.notice].filter(Boolean).join(' · ');
     if (offset) list.children[search.shown - data.items.length]?.querySelector('a')?.focus();
   } catch (error) {
     if (current !== search || controller.signal.aborted) return;

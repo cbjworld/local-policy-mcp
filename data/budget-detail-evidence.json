@@ -1,0 +1,16 @@
+[
+  {
+    "parent": "충청북도",
+    "institution": "음성군",
+    "department": "2030전략실",
+    "year": 2026,
+    "account": "일반회계",
+    "unit": "천원",
+    "source": "https://www.eumseong.go.kr/DATA/download/cts2063_1/cts2063_1_011.pdf",
+    "sourceSha256": "9b3cefd114167f572b0896e5749740fc4811900d794bf021fb1ba078163ede8b",
+    "page": 6,
+    "name": "주택자금 대출이자 지원사업",
+    "budget": 200000,
+    "text": "신혼부부 및 다자녀가정 주택자금 대출이자 지원"
+  }
+]

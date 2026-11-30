@@ -8,6 +8,7 @@ const portal = require('../open-portal');
 const { download, validateUrl } = require('../official-fetch');
 const { inferInstitution, inferLeadingProvince } = require('../region-aliases');
 const { records: municipalities } = require('../catalog-institutions.json');
+const { search: searchInterviewNotices } = require('./interview-notices.cjs');
 
 const PAGE_SIZE = 10;
 const MAX_OFFSET = 99990;
@@ -104,9 +105,12 @@ function createServer({ portalSearch = fetchPortal, now = Date.now } = {}) {
 
   function savedSearch(type, args) {
     if (type === 'gov') {
-      const result = gov.search(args);
+      const result = gov.search({ ...args, verifiedWebEvidence: true });
       return {
-        items: result.items.map(x => ({ title: x.title, region: x.institution, url: x.url })),
+        items: result.items.map(x => ({
+          title: x.title, region: x.institution, url: x.url,
+          ...(x.matchBasis && { matchBasis: { ...x.matchBasis, sourceUrl: officialUrl(x.matchBasis.sourceUrl) } })
+        })),
         total: result.total, nextOffset: result.nextOffset,
         snapshot: result.snapshot, ambiguous: Boolean(result.ambiguousInstitution),
         coverage: { date: result.scope.fetchedAt, records: result.scope.records }
@@ -124,11 +128,12 @@ function createServer({ portalSearch = fetchPortal, now = Date.now } = {}) {
         coverage: { sources: result.scope.totalSources }
       };
     }
-    const result = budget.search({ ...args, excludedInstitutions: WEB_EXCLUDED_BUDGETS });
+    const result = budget.search({ ...args, excludedInstitutions: WEB_EXCLUDED_BUDGETS, includeDetails: true });
     return {
       items: result.items.map(x => ({
         title: x.name, region: institution(x.parent, x.institution),
-        department: x.department, amount: x.budget, unit: x.unit, page: x.page, url: budgetUrl(x.source)
+        department: x.department, amount: x.budget, unit: x.unit, page: x.page, url: budgetUrl(x.source),
+        ...(x.detailEvidence && { detailEvidence: x.detailEvidence })
       })),
       total: result.totalCandidateRows, nextOffset: result.nextOffset,
       ambiguous: Boolean(result.ambiguousInstitution),
@@ -174,7 +179,13 @@ function createServer({ portalSearch = fetchPortal, now = Date.now } = {}) {
       if (snapshot && snapshot !== data.snapshot) {
         return respond(res, 409, { error: '자료가 갱신됐습니다. 처음부터 검색해 주세요.', code: 'SNAPSHOT_CHANGED' });
       }
-      return respond(res, 200, inferred ? { ...data, inferredRegion: selected } : data);
+      const officialNotices = offset === 0 && (type === 'gov' || type === 'municipal')
+        ? searchInterviewNotices(args) : [];
+      return respond(res, 200, {
+        ...data,
+        ...(inferred && { inferredRegion: selected }),
+        ...(officialNotices.length && { officialNotices })
+      });
     } catch (error) {
       const portalErrors = {
         PORTAL_MAINTENANCE: ['정보공개포털이 정보목록과 원문정보 메뉴를 점검하고 있습니다.', 300],

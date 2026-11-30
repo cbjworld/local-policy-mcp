@@ -1,0 +1,577 @@
+{
+  "version": 1,
+  "frozenOn": "2026-11-30",
+  "referenceCopy": "candidate",
+  "invariant": "HTTP 200 및 추가로 명시한 항목 외 주 결과의 순서·건수·페이지 이동·범위를 그대로 유지한다. 공식 안내는 첫 페이지에서만 별도 표시한다. 고정 검색 0건은 실제 사업 부재를 뜻하지 않는다.",
+  "cases": [
+    {
+      "id": "F01",
+      "type": "gov",
+      "region": "서울특별시 구로구",
+      "q": "반려동물 진료비",
+      "intent": "검증한 구로구 정부24 카드만 추가",
+      "append": [
+        {
+          "region": "서울특별시 구로구",
+          "title": "취약계층 반려동물 의료비 지원",
+          "serviceId": "316000000151",
+          "sourceUrl": "https://news.seoul.go.kr/env/archives/567583"
+        }
+      ],
+      "notices": [],
+      "sources": [
+        "https://news.seoul.go.kr/env/archives/567583"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "type": "gov",
+      "region": "부산광역시 동래구",
+      "q": "면접준비금",
+      "intent": "기존 정부24 목록의 건수와 별개로 동래구 공식 안내 연결",
+      "notices": [
+        {
+          "region": "부산광역시 동래구",
+          "url": "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000",
+          "year": 2026
+        }
+      ],
+      "sources": [
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "type": "municipal",
+      "q": "양산시 면접비",
+      "intent": "검색어에서 양산시를 구분해 지자체 홈페이지 탭에 양산시만 연결",
+      "notices": [
+        {
+          "region": "경상남도 양산시",
+          "url": "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927",
+          "year": 2026
+        }
+      ],
+      "sources": [
+        "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "sources": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "type": "gov",
+      "q": "청년 면접",
+      "intent": "전국 주제 검색의 기존 목록과 페이지 이동을 유지하고 첫 페이지에 공식 안내 2건 표시",
+      "offsets": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "notices": [
+        {
+          "region": "부산광역시 동래구",
+          "url": "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000",
+          "year": 2026
+        },
+        {
+          "region": "경상남도 양산시",
+          "url": "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927",
+          "year": 2026
+        }
+      ],
+      "sources": [
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000",
+        "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [
+            {
+              "title": "(마포구)청년 면접정장 대여사업",
+              "region": "서울특별시 마포구",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2149716&bnefType=all&svcId=313000000155"
+            },
+            {
+              "title": "청년면접컨설팅 「면접 A to Z」 운영",
+              "region": "부산광역시 사상구",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128532&bnefType=all&svcId=339000000244"
+            },
+            {
+              "title": "기장군 청년 면접수당 지원",
+              "region": "부산광역시 기장군",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128527&bnefType=all&svcId=340000000130"
+            },
+            {
+              "title": "미추홀구 청년 면접수당 지원",
+              "region": "인천광역시 미추홀구",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128408&bnefType=all&svcId=351050000123"
+            },
+            {
+              "title": "청년 면접정장 무료대여사업 [행복드림 수트]",
+              "region": "울산광역시 남구",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2185118&bnefType=all&svcId=370000000130"
+            },
+            {
+              "title": "의정부시 청년 취업비용 지원(면접정장 대여비, 이력서 사진 촬영비)",
+              "region": "경기도 의정부시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128393&bnefType=all&svcId=382000000152"
+            },
+            {
+              "title": "안양청년 면접스타일링",
+              "region": "경기도 안양시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=803388&bnefType=all&svcId=383000000134"
+            },
+            {
+              "title": "청년 면접정장 무료대여 서비스",
+              "region": "경기도 평택시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000252&bnefType=all&svcId=391000000106"
+            },
+            {
+              "title": "과천시 청년 면접 모두드림(면접 정장, 헤어메이크업, 이력서 사진 지원)",
+              "region": "경기도 과천시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001270&bnefType=all&svcId=397000000104"
+            },
+            {
+              "title": "시흥시 구직 청년 면접정장 대여사업「면접 흥하시흥」 운영",
+              "region": "경기도 시흥시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128449&bnefType=all&svcId=401000000485"
+            }
+          ],
+          "total": 28,
+          "nextOffset": 10,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        },
+        {
+          "offset": 10,
+          "items": [
+            {
+              "title": "청년날개 면접정장 무료대여",
+              "region": "경기도 군포시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2129044&bnefType=all&svcId=402000000130"
+            },
+            {
+              "title": "청년 취업(면접) 지원 패키지[면접정장 무료대여]",
+              "region": "경기도 의왕시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=809939&bnefType=all&svcId=403000000128"
+            },
+            {
+              "title": "청년 취업(면접)지원 패키지[취업사진 촬영 및 헤어 메이크업 비용 지원]",
+              "region": "경기도 의왕시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2123703&bnefType=all&svcId=403000000155"
+            },
+            {
+              "title": "2026년 보은군 청년 면접수당 지원사업",
+              "region": "충청북도 보은군",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128429&bnefType=all&svcId=442000000649"
+            },
+            {
+              "title": "2026년 음성군 청년 면접수당 지원사업",
+              "region": "충청북도 음성군",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128432&bnefType=all&svcId=447000000145"
+            },
+            {
+              "title": "면접정장지원사업(청년취업패키지)",
+              "region": "충청남도 천안시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2170629&bnefType=all&svcId=449000000531"
+            },
+            {
+              "title": "공주시 청년구직자 면접비  지원",
+              "region": "충청남도 공주시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128433&bnefType=all&svcId=450000000162"
+            },
+            {
+              "title": "정읍시 청년 면접 정장 무료대여서비스",
+              "region": "전북특별자치도 정읍시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2167715&bnefType=all&svcId=469100000023"
+            },
+            {
+              "title": "양산시 청년 면접정장 대여",
+              "region": "경상남도 양산시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128322&bnefType=all&svcId=538000000652"
+            },
+            {
+              "title": "청년 면접용 정장 대여비 지원",
+              "region": "충청남도 계룡시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2127902&bnefType=all&svcId=558000000302"
+            }
+          ],
+          "total": 28,
+          "nextOffset": 20,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        },
+        {
+          "offset": 20,
+          "items": [
+            {
+              "title": "양주시 청년 면접정장대여 사업 (청년옷장)",
+              "region": "경기도 양주시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2167630&bnefType=all&svcId=559000000437"
+            },
+            {
+              "title": "포천 청년 면접정장 대여(키움옷장)",
+              "region": "경기도 포천시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001785&bnefType=all&svcId=560000000113"
+            },
+            {
+              "title": "청년 면접수당 지원사업",
+              "region": "경상남도 창원시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128446&bnefType=all&svcId=567000000758"
+            },
+            {
+              "title": "세종시 청년 면접비 지원",
+              "region": "세종특별자치시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128545&bnefType=all&svcId=569000000389"
+            },
+            {
+              "title": "청년구직활동지원사업(면접비지원)",
+              "region": "충청북도 청주시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128420&bnefType=all&svcId=571000000184"
+            },
+            {
+              "title": "구직청년 면접용 정장 무료 대여",
+              "region": "대전광역시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2113502&bnefType=all&svcId=630000000652"
+            },
+            {
+              "title": "경기도 청년 면접수당",
+              "region": "경기도",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=810356&bnefType=all&svcId=641000000193"
+            },
+            {
+              "title": "경남 청년 면접정장 무료대여",
+              "region": "경상남도",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2122908&bnefType=all&svcId=648000001110"
+            }
+          ],
+          "total": 28,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        },
+        {
+          "offset": 30,
+          "items": [],
+          "total": 28,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "type": "municipal",
+      "q": "부산 청년 면접수당",
+      "intent": "부산으로 좁혀 동래구만 연결",
+      "notices": [
+        {
+          "region": "부산광역시 동래구",
+          "url": "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000",
+          "year": 2026
+        }
+      ],
+      "sources": [
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "sources": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "type": "gov",
+      "region": "부산광역시 기장군",
+      "q": "면접수당",
+      "intent": "기장군의 기존 사업을 유지하고 다른 부산 지역 안내를 섞지 않음",
+      "notices": [],
+      "sources": [
+        "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000103010002001"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [
+            {
+              "title": "기장군 청년 면접수당 지원",
+              "region": "부산광역시 기장군",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128527&bnefType=all&svcId=340000000130"
+            }
+          ],
+          "total": 1,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "type": "gov",
+      "region": "중구",
+      "q": "면접수당",
+      "intent": "동명 지역 경고를 그대로 두고 다른 지역 면접비 안내를 섞지 않음",
+      "notices": [],
+      "sources": [],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": true,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "type": "gov",
+      "region": "경상남도 양산시",
+      "q": "면접정장",
+      "intent": "양산시 정장 대여와 면접비를 구분하고 기존 대여 카드를 유지",
+      "notices": [],
+      "sources": [
+        "https://www.yangsan.go.kr/suit/suitrent/agree.do?mid=0301000000"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [
+            {
+              "title": "양산시 청년 면접정장 대여",
+              "region": "경상남도 양산시",
+              "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128322&bnefType=all&svcId=538000000652"
+            }
+          ],
+          "total": 1,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "type": "gov",
+      "region": "경상남도 김해시",
+      "q": "면접비",
+      "intent": "같은 시·도에 속하더라도 양산시 안내를 김해시 검색에 표시하지 않음",
+      "notices": [],
+      "sources": [
+        "https://www.yangsan.go.kr/portal/saeol/news/view.do?mid=0105010000&newsEpctNo=27927"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "type": "gov",
+      "region": "부산광역시 동래구",
+      "q": "청년 AI 면접 컨설팅",
+      "intent": "면접 컨설팅 질의에 구직면접 지원금을 섞지 않음",
+      "notices": [],
+      "sources": [
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "type": "municipal",
+      "region": "동래구",
+      "q": "공무원 면접비",
+      "intent": "공무원 면접과 기업 채용 면접의 대상 구분",
+      "notices": [],
+      "sources": [
+        "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000105011008000"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "sources": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "type": "gov",
+      "region": "서울특별시 금천구",
+      "q": "반려동물 진료비",
+      "intent": "같은 서울 안에서 구로구 카드를 금천구 검색에 섞지 않음",
+      "notices": [],
+      "sources": [
+        "https://news.seoul.go.kr/env/archives/567583"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "type": "gov",
+      "region": "서울특별시 구로구",
+      "q": "길고양이 진료비",
+      "intent": "길고양이 진료와 가구 반려동물 의료비를 구분",
+      "notices": [],
+      "sources": [
+        "https://news.seoul.go.kr/env/archives/567583"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [],
+          "total": 0,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "date": "2026-11-10T00:02:39.967Z",
+            "records": 7891
+          }
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "type": "budget",
+      "region": "부산광역시 북구",
+      "q": "운전면허 자진반납",
+      "intent": "다른 유형의 기존 예산 편성액과 원문 유지",
+      "notices": [],
+      "sources": [
+        "https://www.bsbukgu.go.kr/upload_data/2026_yesan/02/04/23.pdf"
+      ],
+      "baseline": [
+        {
+          "offset": 0,
+          "items": [
+            {
+              "title": "고령자 운전면허증 자진 반납 지원사업",
+              "region": "부산광역시 북구",
+              "department": "교통행정과",
+              "amount": 41450,
+              "unit": "천원",
+              "page": 6,
+              "url": "https://www.bsbukgu.go.kr/upload_data/2026_yesan/02/04/23.pdf"
+            }
+          ],
+          "total": 1,
+          "nextOffset": null,
+          "ambiguous": false,
+          "coverage": {
+            "year": 2026
+          }
+        }
+      ]
+    }
+  ]
+}
