@@ -80,6 +80,11 @@ test('the public budget search omits excluded rows and keeps verified original r
   assert.equal(item.unit, '천원');
   assert.equal(item.page, 750);
   assert.equal(new URL(item.url).hostname, 'www.jongno.go.kr');
+  const recycling = await search({ type: 'budget', q: '음식물처리기', region: '고흥군' });
+  const goheung = recycling.body.items.find(row => row.title.includes('감량처리기'));
+  assert.ok(goheung);
+  assert.equal(goheung.amount, 30_000);
+  assert.match(goheung.url, /^https:\/\/www\.goheung\.go\.kr\/home\/www\/down\/www648\/2026_0\/.*\.pdf$/);
   const includedDistrict = await search({ type: 'budget', q: '관광', region: '경주시' });
   assert.equal(includedDistrict.status, 200);
   assert.ok(includedDistrict.body.items.some(row => row.region === '경상북도 경주시'));

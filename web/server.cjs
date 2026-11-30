@@ -37,6 +37,13 @@ function officialUrl(value) {
   catch { return null; }
 }
 
+function budgetUrl(value) {
+  // The official Goheung budget page publishes the same indexed PDF paths over HTTPS.
+  const legacyPrefix = 'http://www.goheung.go.kr/home/www/down/www648/2026_0/';
+  if (typeof value === 'string' && value.startsWith(legacyPrefix)) value = 'https' + value.slice(4);
+  return officialUrl(value);
+}
+
 function institution(parent, name) {
   return parent && name && !name.startsWith(parent) ? parent + ' ' + name : name || parent;
 }
@@ -121,7 +128,7 @@ function createServer({ portalSearch = fetchPortal, now = Date.now } = {}) {
     return {
       items: result.items.map(x => ({
         title: x.name, region: institution(x.parent, x.institution),
-        department: x.department, amount: x.budget, unit: x.unit, page: x.page, url: officialUrl(x.source)
+        department: x.department, amount: x.budget, unit: x.unit, page: x.page, url: budgetUrl(x.source)
       })),
       total: result.totalCandidateRows, nextOffset: result.nextOffset,
       ambiguous: Boolean(result.ambiguousInstitution),
@@ -155,7 +162,8 @@ function createServer({ portalSearch = fetchPortal, now = Date.now } = {}) {
     const offset = Number(rawOffset);
     if (!q || q.length > 100 || region.length > 80 || !/^\d{1,5}$/.test(rawOffset) ||
         offset > MAX_OFFSET || offset % PAGE_SIZE || !['gov', 'budget', 'municipal', 'portal'].includes(type) ||
-        (type === 'portal' && region) || (snapshot !== null && !/^[a-f0-9]{64}$/.test(snapshot))) {
+        (type === 'portal' && region) || (snapshot !== null &&
+          (!['gov', 'municipal'].includes(type) || !/^[a-f0-9]{64}$/.test(snapshot)))) {
       return respond(res, 400, { error: '검색어와 검색 조건을 확인해 주세요.' });
     }
     try {
