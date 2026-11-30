@@ -44,4 +44,11 @@ function ambiguousInstitution(query,records){
  const names=[...new Set(found.map(r=>r.institution))],parents=[...new Set(found.map(r=>r.parent))];
  return names.length===1&&parents.length>1?{name:names[0],parents,note:'같은 이름의 지자체를 수록 자료 범위에서 검색합니다. 결과의 광역 지역을 구분하고, 특정 지역만 원하면 광역 지역을 함께 지정하세요.'}:null;
 }
-module.exports={aliases,regionTerms,matchesRegion,queryWithoutRegion,inferInstitution,ambiguousInstitution};
+function inferLeadingProvince(query, records) {
+ const [leading, next] = query.trim().normalize('NFKC').split(/\s+/, 2);
+ if (!next) return null;
+ const name = leading.replace(/(?:에서|의)$/u, '');
+ const province = Object.hasOwn(parentAliases, name) ? parentAliases[name] : name;
+ return records.some(record => record.parent === province) ? province : null;
+}
+module.exports={aliases,regionTerms,matchesRegion,queryWithoutRegion,inferInstitution,ambiguousInstitution,inferLeadingProvince};

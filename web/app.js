@@ -1,7 +1,204 @@
-const form=document.querySelector('#searchForm'),query=document.querySelector('#query'),region=document.querySelector('#region'),list=document.querySelector('#list'),status=document.querySelector('#status'),more=document.querySelector('#more'),coverage=document.querySelector('#coverage');
-let type='gov',next=null,current=null,controller;
-function element(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
-function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
-function card(item){const article=element('article',undefined,'result');const left=element('div');const meta=element('div',undefined,'meta');meta.append(element('span',type==='gov'?'정부24 서비스':type==='portal'?'정보공개 문서':'2026 본예산','badge'),element('span',item.region||'지역 정보 없음'));left.append(meta,element('h3',item.title));if(item.department)left.append(element('p',item.department,'detail'));if(type==='portal')left.append(element('p',[item.date,item.disclosure].filter(Boolean).join(' · '),'detail'));if(type==='budget'&&typeof item.amount==='number')left.append(element('p',`편성액 ${item.amount.toLocaleString('ko-KR')} ${item.unit||'천원'}${item.page?` · ${item.page}쪽`:''}`,'amount'));article.append(left);const url=safeURL(item.url);if(url){const a=element('a','공식 원문 보기 ↗','open');a.href=url;a.target='_blank';a.rel='noopener noreferrer';article.append(a)}return article;}
-async function search(append=false){const q=query.value.trim();if(!q){query.focus();return}if(controller)controller.abort();controller=new AbortController();if(!append){current={q,region:region.value.trim(),type};list.replaceChildren();next=null}const offset=append?next:0;const p=new URLSearchParams({q:current.q,region:current.region,type:current.type,offset:String(offset||0)});status.textContent='자료를 찾고 있습니다.';more.hidden=true;coverage.textContent=type==='portal'?'2020년부터 오늘까지 정보공개포털 문서 제목을 검색합니다. 문서 수는 사업 수와 다릅니다.':type==='gov'?'정부24 서비스명은 2026년 11월 10일 수집한 자료입니다. 신청 여부는 공식 원문에서 확인하세요.':'2026년 본예산 일반회계 세출 사업행입니다. 편성액은 개인 지원액이나 실제 집행액과 다릅니다.';try{const response=await fetch('/api/search?'+p,{signal:controller.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'검색에 실패했습니다.');for(const item of data.items)list.append(card(item));next=data.nextOffset;status.textContent=data.total?`‘${current.q}’ 검색 결과 ${data.total.toLocaleString('ko-KR')}건`:`‘${current.q}’ 검색 결과가 없습니다.`;more.hidden=next===null||next===undefined;}catch(e){if(e.name!=='AbortError')status.textContent=e.message||'검색에 실패했습니다.'}}
-form.addEventListener('submit',e=>{e.preventDefault();search()});document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{query.value=b.dataset.query;search();document.querySelector('#results').scrollIntoView({behavior:'smooth'})}));document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});if(query.value.trim())search()}));more.addEventListener('click',()=>search(true));document.querySelector('#applyRegion').addEventListener('click',()=>search());region.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+'use strict';
+
+const form = document.querySelector('#search-form');
+const regionForm = document.querySelector('#region-form');
+const query = document.querySelector('#query');
+const region = document.querySelector('#region');
+const list = document.querySelector('#list');
+const status = document.querySelector('#status');
+const coverage = document.querySelector('#coverage');
+const actions = document.querySelector('#actions');
+const more = document.querySelector('#more');
+const tabs = [...document.querySelectorAll('[data-type]')];
+const sourceNames = {
+  gov: '정부24 서비스 안내',
+  budget: '예산서 원문',
+  municipal: '지자체 공식 안내',
+  portal: '정보공개포털 문서 정보'
+};
+const sourceScope = {
+  gov: '정부24에 등록된 지자체 서비스명',
+  budget: '수록 지자체의 일반회계 세출 사업',
+  municipal: '수록된 지자체 홈페이지의 사업 안내',
+  portal: '정보공개포털의 지자체 원문정보 목록'
+};
+const numbers = new Intl.NumberFormat('ko-KR');
+const koreaDate = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric'
+});
+let current;
+let request;
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function setType(type) {
+  tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.type === type)));
+  regionForm.hidden = type === 'portal';
+}
+
+function selectedType() {
+  return tabs.find(tab => tab.getAttribute('aria-pressed') === 'true').dataset.type;
+}
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  query.value = (params.get('q') || '').slice(0, 100);
+  region.value = (params.get('region') || '').slice(0, 80);
+  setType(Object.hasOwn(sourceNames, type) ? type : 'gov');
+  start(false);
+}
+
+function start(save = true) {
+  request?.abort();
+  request = null;
+  const type = selectedType();
+  const q = query.value.trim();
+  const place = type === 'portal' ? '' : region.value.trim();
+  current = { q, type, place, next: null, snapshot: null, shown: 0 };
+  if (save) {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (type !== 'gov') params.set('type', type);
+    if (place) params.set('region', place);
+    const suffix = params.size ? '?' + params : '';
+    if (location.search !== suffix) history.pushState(null, '', '/' + suffix);
+  }
+  list.replaceChildren();
+  list.removeAttribute('aria-busy');
+  more.hidden = true;
+  actions.replaceChildren();
+  actions.hidden = true;
+  coverage.textContent = sourceScope[type];
+  status.textContent = '사업 이름을 입력하면 관련 자료가 여기에 표시됩니다.';
+  if (q) load(0);
+}
+
+function dateRange(date) {
+  if (!/^\d{8}$/.test(date || '')) return '';
+  return date.slice(0, 4) + '.' + date.slice(4, 6) + '.' + date.slice(6, 8);
+}
+
+function coverageText(type, value) {
+  if (!value) return sourceScope[type];
+  if (type === 'gov') {
+    const date = new Date(value.date);
+    return Number.isFinite(date.getTime()) ? koreaDate.format(date) + ' 수집 · 정부24 지자체 서비스' : sourceScope.gov;
+  }
+  if (type === 'budget') return (value.year || '2026') + '년 본예산 · 수록 지자체의 일반회계 세출';
+  if (type === 'municipal') return '공공누리 제1유형 · 공식 홈페이지 ' + numbers.format(value.sources) + '개 수록';
+  return dateRange(value.startDate) + ' ~ ' + dateRange(value.endDate) + ' · 지자체 원문정보 문서';
+}
+
+function renderItem(item, type) {
+  const card = element('li');
+  const rawDate = String(item.date || '').slice(0, 8);
+  const meta = [item.region, item.department, dateRange(rawDate), item.disclosure].filter(Boolean);
+  const title = item.title || '제목 없음';
+  if (meta.length) card.append(element('p', meta.join(' · '), 'meta'));
+  card.append(element('h3', title));
+  if (type === 'budget' && Number.isFinite(item.amount) && item.unit) {
+    const unit = item.unit === '원' ? '원' : ' ' + item.unit;
+    const page = item.page ? ' · 원문 ' + item.page + '쪽' : '';
+    card.append(element('p', '편성액 ' + numbers.format(item.amount) + unit + page, 'meta'));
+  }
+  if (item.url) {
+    const link = element('a', sourceNames[type] + ' ↗', 'source');
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', [sourceNames[type], item.region, title, '새 창'].filter(Boolean).join(' · '));
+    card.append(link);
+  }
+  return card;
+}
+
+function action(label, listener) {
+  const button = element('button', label);
+  button.type = 'button';
+  button.addEventListener('click', listener);
+  actions.append(button);
+  actions.hidden = false;
+}
+
+function switchType(type) {
+  setType(type);
+  start();
+}
+
+async function load(offset) {
+  if (!current?.q || request) return;
+  const search = current;
+  const controller = new AbortController();
+  request = controller;
+  const params = new URLSearchParams({ q: search.q, type: search.type, offset });
+  if (search.place) params.set('region', search.place);
+  if (offset && search.snapshot) params.set('snapshot', search.snapshot);
+  status.textContent = offset ? '다음 결과를 불러오는 중입니다.' : '검색 중입니다.';
+  list.setAttribute('aria-busy', 'true');
+  actions.replaceChildren();
+  actions.hidden = true;
+  more.disabled = true;
+  try {
+    const response = await fetch('/api/search?' + params, { signal: controller.signal });
+    const data = await response.json();
+    if (current !== search) return;
+    if (!response.ok) {
+      const error = new Error(data.error || '검색을 완료하지 못했습니다.');
+      error.code = data.code;
+      throw error;
+    }
+    list.append(...data.items.map(item => renderItem(item, search.type)));
+    search.shown += data.items.length;
+    search.next = data.nextOffset;
+    search.snapshot = data.snapshot;
+    more.hidden = search.next == null;
+    coverage.textContent = coverageText(search.type, data.coverage);
+    const count = data.total ? '“' + search.q + '” ' + numbers.format(data.total) + '건 · ' + numbers.format(search.shown) + '건 표시' :
+      '“' + search.q + '”의 검색 결과가 없습니다. 사업 이름을 짧게 입력하거나 자료 종류를 바꿔 주세요.';
+    const place = data.inferredRegion ? data.inferredRegion + '에서 검색' : '';
+    const ambiguity = data.ambiguous ? '같은 이름의 지역이 있습니다. 시·도 이름을 함께 입력해 주세요.' : '';
+    status.textContent = [count, place, ambiguity, data.notice].filter(Boolean).join(' · ');
+    if (offset) list.children[search.shown - data.items.length]?.querySelector('a')?.focus();
+  } catch (error) {
+    if (current !== search || controller.signal.aborted) return;
+    status.textContent = error.code === 'SNAPSHOT_CHANGED' ? '자료가 갱신됐습니다. 처음부터 검색해 주세요.' :
+      error instanceof TypeError || error instanceof SyntaxError ? '검색 서버에 연결하지 못했습니다. 다시 시도해 주세요.' : error.message;
+    more.hidden = true;
+    if (error.code === 'SNAPSHOT_CHANGED') action('처음부터 검색', () => start(false));
+    else action(offset ? '다음 결과 다시 불러오기' : '다시 시도', () => load(offset));
+    if (search.type === 'portal') {
+      action('정부24에서 검색', () => switchType('gov'));
+      action('지자체 예산에서 검색', () => switchType('budget'));
+      if (error.code === 'PORTAL_MAINTENANCE') {
+        const link = element('a', '정보공개포털 점검 안내 ↗');
+        link.href = 'https://www.open.go.kr/othicInfo/infoList/infoList.do';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        actions.append(link);
+      }
+    }
+  } finally {
+    if (request === controller) {
+      request = null;
+      list.removeAttribute('aria-busy');
+      more.disabled = false;
+    }
+  }
+}
+
+form.addEventListener('submit', event => { event.preventDefault(); start(); });
+regionForm.addEventListener('submit', event => { event.preventDefault(); start(); });
+tabs.forEach(tab => tab.addEventListener('click', () => switchType(tab.dataset.type)));
+document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {
+  query.value = button.dataset.query;
+  start();
+}));
+more.addEventListener('click', () => { if (current.next != null) load(current.next); });
+addEventListener('popstate', restore);
+restore();

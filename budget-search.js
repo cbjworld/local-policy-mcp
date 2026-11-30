@@ -12,7 +12,7 @@ const shorthandTerms={'음식물처리기':['음식물','처리기'],'전세보�
 const names=indexed?null:data.rows.map(entry=>normalize(data.formatVersion===1?entry[1].name:entry.name));
 const enrich=require('./policy-catalog').enrich;
 const contexts=indexed?null:(data.formatVersion===1?data.contexts:data.rows).map(r=>enrich(r,__dirname));
-function search({q,institution,offset=0,limit=10}={}){
+function search({q,institution,offset=0,limit=10,excludedInstitutions=[]}={}){
  if(typeof q!=='string'||!q.trim()||q.length>100)throw Error('q must contain 1–100 characters');
  if(institution!==undefined&&(typeof institution!=='string'||!institution.trim()||institution.length>80))throw Error('Invalid institution');
  if(!Number.isInteger(offset)||offset<0||offset>(indexed?indexed.length:data.rows.length)||!Number.isInteger(limit)||limit<1||limit>20)throw Error('Invalid pagination');
@@ -23,10 +23,16 @@ function search({q,institution,offset=0,limit=10}={}){
  const effectiveQuery=require('./region-aliases').queryWithoutRegion(q,institution);
  const terms=effectiveQuery.trim().split(/\s+/).map(normalize);
  const region=institution?require('./region-aliases').regionTerms(institution).map(normalize):null;
+ const excludedKeys=new Set(excludedInstitutions.map(normalize));
+ const isExcluded=entry=>excludedKeys.has(normalize(entry.institution))||excludedKeys.has(normalize(`${entry.parent||''} ${entry.institution}`));
+ const excludedContexts=indexed||!excludedKeys.size?null:contexts.map(isExcluded);
  const regionMatches=indexed||!region?null:contexts.map(entry=>require('./region-aliases').matchesRegion(region,entry));
  function find(searchTerms){
-  if(indexed)return indexed.find(searchTerms,region,offset,limit);
-  const found=data.rows.filter((entry,i)=>(!regionMatches||regionMatches[data.formatVersion===1?entry[0]:i])&&searchTerms.every(t=>names[i].includes(t)));
+  if(indexed)return indexed.find(searchTerms,region,offset,limit,excludedKeys);
+  const found=data.rows.filter((entry,i)=>{
+   const contextId=data.formatVersion===1?entry[0]:i;
+   return !excludedContexts?.[contextId]&&(!regionMatches||regionMatches[contextId])&&searchTerms.every(t=>names[i].includes(t));
+  });
   return {total:found.length,items:found.slice(offset,offset+limit).map(entry=>data.formatVersion===1?({...contexts[entry[0]],...entry[1]}):enrich(entry,__dirname))};
  }
  let result=find(terms),expandedTerms;
